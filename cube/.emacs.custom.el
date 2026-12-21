@@ -3,12 +3,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(gruber-darker))
- '(custom-safe-themes
-   '("e27c9668d7eddf75373fa6b07475ae2d6892185f07ebed037eedf783318761d7"
-     default))
- '(mu4e-mu-binary "/opt/homebrew/bin/mu")
- '(TeX-command-default "LatexMk")
+ '(TeX-command-default "LatexMk" t)
  '(TeX-master nil)
  '(TeX-parse-self t)
  '(agent-shell-session-restore-verbosity 'last)
@@ -25,12 +20,17 @@
  '(company-tooltip-limit 10)
  '(company-transformers '(company-remove-dot-and-dotdot))
  '(compilation-environment '("TERM=xterm-256color"))
+ '(custom-enabled-themes '(gruber-darker))
+ '(custom-safe-themes
+   '("e27c9668d7eddf75373fa6b07475ae2d6892185f07ebed037eedf783318761d7"
+     default))
  '(default-input-method "japanese-mozc")
  '(display-line-numbers-type 'relative)
  '(electric-pair-preserve-balance nil)
  '(empv-mpv-args '("--vo=x11" "--force-window=yes"))
  '(epg-pinentry-mode 'loopback)
  '(fast-but-imprecise-scrolling t)
+ '(fill-column 70)
  '(font-latex-fontify-script nil)
  '(font-latex-fontify-sectioning 'color)
  '(frame-resize-pixelwise t)
@@ -43,9 +43,12 @@
  '(inhibit-startup-screen t)
  '(kill-whole-line t)
  '(markdown-asymmetric-header t)
- '(markdown-command '("pandoc" "-f" "gfm+tex_math_dollars" "-t" "html" "--mathjax" "--no-highlight"))
+ '(markdown-command
+   '("pandoc" "-f" "gfm+tex_math_dollars" "-t" "html" "--mathjax"
+     "--no-highlight"))
  '(markdown-content-type "application/xhtml+xml")
- '(markdown-css-paths '("https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css"))
+ '(markdown-css-paths
+   '("https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css"))
  '(markdown-enable-highlighting-syntax nil)
  '(markdown-enable-math t)
  '(markdown-enable-wiki-links t)
@@ -53,24 +56,15 @@
  '(markdown-italic-underscore t)
  '(markdown-make-gfm-checkboxes-buttons t)
  '(markdown-wiki-link-fontify-missing nil)
- '(markdown-xhtml-header-content "<style>
-body {
-  box-sizing: border-box;
-  max-width: 1200px;
-  width: 100%;
-  margin: 40px auto;
-  padding: 0 10px;
-}
-</style>
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  document.body.classList.add('markdown-body');
-});
-</script>")
+ '(markdown-xhtml-header-content
+   "<style>\12body {\12  box-sizing: border-box;\12  max-width: 1200px;\12  width: 100%;\12  margin: 40px auto;\12  padding: 0 10px;\12}\12</style>\12<script>\12document.addEventListener('DOMContentLoaded', () => {\12  document.body.classList.add('markdown-body');\12});\12</script>")
  '(message-kill-buffer-on-exit t)
  '(message-send-mail-function #'message-send-mail-with-sendmail)
- '(message-sendmail-extra-arguments (list "--read-envelope-from" "-C" (expand-file-name "~/.config/msmtprc") "-a" "personal"))
+ '(message-sendmail-extra-arguments
+   (list "--read-envelope-from" "-C"
+         (expand-file-name "~/.config/msmtprc") "-a" "personal"))
  '(message-sendmail-f-is-evil t)
+ '(message-signature "Makihiro")
  '(mml-secure-openpgp-signers '("11A3971B9BA9E60A746D232B866448C97C66F9CA"))
  '(mu4e-compose-signature "Makihiro")
  '(mu4e-compose-signature-include-separator nil t)
@@ -78,13 +72,14 @@ document.addEventListener('DOMContentLoaded', () => {
  '(mu4e-get-mail-command "mbsync personal")
  '(mu4e-inbox-folder "/personal/Inbox" t)
  '(mu4e-maildir "~/.mail/personal/" t)
+ '(mu4e-mu-binary "/opt/homebrew/bin/mu")
  '(mu4e-refile-folder "/personal/Junk")
  '(mu4e-sent-folder "/personal/Sent")
  '(mu4e-sent-messages-behavior 'sent)
  '(mu4e-trash-folder "/personal/Trash")
  '(mu4e-update-interval 300)
  '(radio-stations-alist '(("40s" . "http://uk3.internet-radio.com:8082/live.m3u")))
- '(redisplay-skip-fontification-on-input t)
+ '(redisplay-skip-fontification-on-input t t)
  '(reftex-plug-into-AUCTeX t)
  '(ring-bell-function 'ignore)
  '(send-mail-function #'sendmail-send-it)

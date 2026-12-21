@@ -69,17 +69,18 @@
   :commands vterm)
 
 ;; Skip TRAMP's extra shell setup for long-lived remote agent/Git processes.
-;; This host must authenticate without an interactive password prompt.
+;; These hosts must authenticate without an interactive password prompt.
 (with-eval-after-load 'tramp
   (connection-local-set-profile-variables
    'my/remote-direct-async
    '((tramp-direct-async-process . t)))
-  (connection-local-set-profiles
-   '(:application tramp :machine "nakaolab")
-   'my/remote-direct-async)
-  ;; ACP needs a pipe: a remote terminal can echo requests into its replies.
-  (add-to-list 'tramp-connection-properties
-               (list (regexp-quote "/ssh:nakaolab:") "direct-async" t))
+  (dolist (host '("nakaolab" "nlocal"))
+    (connection-local-set-profiles
+     `(:application tramp :machine ,host)
+     'my/remote-direct-async)
+    ;; ACP needs a pipe: a remote terminal can echo requests into its replies.
+    (add-to-list 'tramp-connection-properties
+                 (list (regexp-quote (format "/ssh:%s:" host)) "direct-async" t)))
   (add-to-list 'tramp-remote-path 'tramp-own-remote-path))
 
 (use-package agent-shell
@@ -336,6 +337,9 @@ window.MathJax = { options: { enableMenu: false } };
 
 (use-package matlab-mode
   :mode ("\\.m\\'" . matlab-mode))
+
+(use-package gdscript-mode
+  :mode ("\\.gd\\'" "\\.tscn\\'"))
 
 (defun my-configure-font (frame)
   "Configure font for FRAME (works with daemon and non-daemon)."
