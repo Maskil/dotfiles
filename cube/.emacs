@@ -1,3 +1,5 @@
+;;; .emacs --- Emacs initialization -*- lexical-binding: nil; -*-
+
 (defvar my/gc-cons-threshold-after-startup (* 64 1024 1024))
 (setq gc-cons-threshold (* 64 1024 1024)
       gc-cons-percentage 0.3)
@@ -54,7 +56,9 @@
 
 (elpaca elpaca-use-package (elpaca-use-package-mode))
 (elpaca gruber-darker-theme
-  (load-theme 'gruber-darker t))
+  (let ((warning-inhibit-types
+         (cons '(files missing-lexbind-cookie) warning-inhibit-types)))
+    (load-theme 'gruber-darker t)))
 ;; Activate the theme before loading Custom, then apply preferences before
 ;; declaring the remaining packages.  Their defcustom forms use saved values.
 (elpaca-wait)
@@ -63,10 +67,14 @@
 
 (use-package dimmer :defer t)
 (when (eq system-type 'darwin)
-  (setq shell-file-name "/opt/homebrew/bin/bash")
-  (setq vterm-shell "/opt/homebrew/bin/bash"))
+  (setq shell-file-name "/opt/homebrew/bin/bash"))
 (use-package vterm
-  :commands vterm)
+  :commands vterm
+  :config
+  (setq vterm-shell (if (eq system-type 'darwin)
+                        "/opt/homebrew/bin/bash"
+                      "/bin/bash"))
+  (add-to-list 'vterm-environment (concat "SHELL=" vterm-shell)))
 
 ;; Skip TRAMP's extra shell setup for long-lived remote agent/Git processes.
 ;; These hosts must authenticate without an interactive password prompt.
@@ -257,7 +265,8 @@
          (LaTeX-mode . (lambda () (setq-local fill-column 100)))
          (TeX-after-compilation-finished-functions . TeX-revert-document-buffer))
   :config
-  (fset 'tex-font-lock-suscript #'ignore))
+  (fset 'tex-font-lock-suscript #'ignore)
+  (load "~/opt/auctex-tramp.el"))
 
 ;; --- make C-c C-a use latexmk, letting latexmkrc pick the engine ---
 (with-eval-after-load 'tex
@@ -291,7 +300,12 @@
 (prefer-coding-system 'utf-8)
 
 (use-package markdown-mode
+  :ensure t
   :mode ("\\.md\\'" . gfm-mode)
+  :config
+  (setq markdown-command "cmark-gfm"
+        markdown-split-window-direction 'right
+        markdown-live-preview-delete-export 'delete-on-export)
   :hook (markdown-mode . auto-fill-mode))
 
 (elpaca (simple-httpd :host github :repo "skeeto/emacs-web-server"
@@ -344,7 +358,7 @@ window.MathJax = { options: { enableMenu: false } };
 (defun my-configure-font (frame)
   "Configure font for FRAME (works with daemon and non-daemon)."
   (with-selected-frame frame
-    (set-face-attribute 'default nil :font "Sarasa Mono J" :height 165)
+    (set-face-attribute 'default nil :font "Sarasa Mono J" :height 145)
     (set-fontset-font "fontset-default" 'han "Sarasa Mono J")))
 
 (if (daemonp)
@@ -474,7 +488,13 @@ window.MathJax = { options: { enableMenu: false } };
   (interactive)
   (message (buffer-file-name)))
 
+(let ((mu4e-directory "/usr/share/emacs/site-lisp/mu4e"))
+  (when (file-directory-p mu4e-directory)
+    (add-to-list 'load-path mu4e-directory)))
+
 (use-package mu4e
+  :ensure nil
+  :if (locate-library "mu4e")
   :config
   (defun sign-or-encrypt-message ()
     (let ((answer (read-from-minibuffer "Sign or encrypt?\nEmpty to do nothing.\n[s/e]: ")))
@@ -497,3 +517,5 @@ window.MathJax = { options: { enableMenu: false } };
 
 (use-package alert
   :commands (alert))
+
+(load "~/opt/agent-shell-awake.el" t t)

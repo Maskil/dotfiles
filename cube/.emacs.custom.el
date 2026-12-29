@@ -1,3 +1,5 @@
+;;; .emacs.custom.el --- Custom settings -*- lexical-binding: nil; -*-
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -6,6 +8,7 @@
  '(TeX-command-default "LatexMk" t)
  '(TeX-master nil)
  '(TeX-parse-self t)
+ '(agent-shell-inhibit-system-sleep nil)
  '(agent-shell-session-restore-verbosity 'last)
  '(agent-shell-text-file-capabilities nil)
  '(agent-shell-xai-acp-command '("grok" "agent" "stdio"))
@@ -72,7 +75,9 @@
  '(mu4e-get-mail-command "mbsync personal")
  '(mu4e-inbox-folder "/personal/Inbox" t)
  '(mu4e-maildir "~/.mail/personal/" t)
- '(mu4e-mu-binary "/opt/homebrew/bin/mu")
+ '(mu4e-mu-binary (if (eq system-type 'darwin)
+                     "/opt/homebrew/bin/mu"
+                   (or (executable-find "mu") "mu")))
  '(mu4e-refile-folder "/personal/Junk")
  '(mu4e-sent-folder "/personal/Sent")
  '(mu4e-sent-messages-behavior 'sent)
